@@ -184,8 +184,11 @@
         const [x, y] = projection(point.at);
         node.setAttribute('transform', `translate(${x},${y})`);
         // Etiketter som ikke får plass til høyre, flyttes til venstre side av punktet
+        // høyre hvis det får plass, ellers venstre – og velg siden med mest plass hvis ingen passer
         const textW = node.querySelector('text').getComputedTextLength();
-        node.classList.toggle('point--left', x + 7 + textW > width - 6);
+        const roomRight = width - 6 - (x + 7);
+        const roomLeft = x - 14 - 6;
+        node.classList.toggle('point--left', roomRight < textW && roomLeft > roomRight);
       }
       node.style.opacity = visible ? 1 : 0;
     });

@@ -31,6 +31,15 @@ Sist gjennomgått: 2026-12-05.
 | 1,8–2,6 % neandertaler-DNA utenfor Afrika | Prüfer et al. 2017, *Science* + Max Planck-omtale | Omtale |
 | Neandertalerne forsvant ~41 000–39 000 år siden | Higham et al. 2014, *Nature* | Sammendrag |
 
+## Over havet til Sahul
+| Påstand | Kilde | Lest |
+|---|---|---|
+| Sahul = Australia, Tasmania, Ny-Guinea; skilt fra Asia av Wallacea | Wikipedia: Sahul | Oppslagsverk |
+| Madjedbebe ~65 000 år | Clarkson et al. 2017, *Nature* | Sammendrag |
+| >50 000 år for Madjedbebe «usannsynlig» | O'Connell et al. 2018, *PNAS* | Sammendrag |
+| Aboriginere/papuanere skilte seg fra eurasiere 51 000–72 000 år siden; én utvandring; én grunnleggerbefolkning | Malaspinas et al. 2016, *Nature* | Sammendrag |
+| «De første australierne må ha krysset havet» | Slutning fra at Sahul alltid var skilt fra Asia | Slutning |
+
 ## De gamle nordeurasierne
 | Påstand | Kilde | Lest |
 |---|---|---|
@@ -49,6 +58,15 @@ Sist gjennomgått: 2026-12-05.
 | Tørrlagt havbunn på kartet | ETOPO1 via AWS Terrain Tiles (z4, resamplet til 0,25°) | Data – grov oppløsning |
 
 **Merk:** kartet senker havet jevnt til −134 m og viser hvor havbunnen da ville ligget tørr med *dagens* havbunn. Det tar ikke hensyn til at isbreer dekket deler av landet, eller til at landmassene har hevet/senket seg siden.
+
+## Inn i Amerika
+| Påstand | Kilde | Lest |
+|---|---|---|
+| 14–38 % av amerikanske urfolks arv fra Mal'ta-beslektet befolkning | Raghavan et al. 2014, *Nature* | Sammendrag |
+| White Sands-fotspor 23 000–21 000 år | Bennett et al. 2021, *Science* | Sammendrag |
+| Dateringen bekreftet uavhengig | Pigati et al. 2023, *Science* | Sammendrag |
+| Monte Verde II ~14 500 år | Wikipedia: Monte Verde | Oppslagsverk |
+| Inn via Beringia; kyst eller land sørover omdiskutert | Wikipedia: Settlement of the Americas | Oppslagsverk |
 
 ## Etter istiden
 | Påstand | Kilde | Lest |

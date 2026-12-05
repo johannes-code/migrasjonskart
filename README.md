@@ -30,13 +30,15 @@ Oppstod fra en diskusjon om hvorvidt samene stammer fra inuittene (de gjør ikke
 
 1. Før oss (eldre menneskearter, Pangea-myten)
 2. Ut av Afrika
-3. De gamle nordeurasierne (Yana, Mal'ta)
-4. Istidens landbroer (havnivå senkes gradvis, Beringia)
-5. Etter istiden – Norge befolkes fra sør og øst
-6. Fra Lena til Karelen
-7. Sápmi-sporet
-8. Inuitt-sporet
-9. Møtet på Grønland
+3. Over havet til Sahul (Australia/Ny-Guinea)
+4. De gamle nordeurasierne (Yana, Mal'ta)
+5. Istidens landbroer (havnivå senkes gradvis, Beringia)
+6. Inn i Amerika
+7. Etter istiden – Norge befolkes fra sør og øst
+8. Fra Lena til Karelen
+9. Sápmi-sporet
+10. Inuitt-sporet
+11. Møtet på Grønland
 
 Rekkefølgen bestemmes av `<section class="step" data-step="id">` i `index.html`; kartdata ligger under samme id i `data/routes.js`. Nye steg trenger ingen omnummerering.
 

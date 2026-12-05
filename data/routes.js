@@ -45,6 +45,23 @@ window.MIGRATION_STEPS = {
       { name: "Ust'-Ishim (~45 000 år)", at: [71.2, 57.7], show: 0.82 }
     ]
   },
+  'sahul': {
+    center: [122, -2],
+    zoom: 1.6,
+    routes: [
+      { id: 'sunda', draw: [0.1, 0.4],
+        coords: [[100, 20], [102, 12], [104, 4], [108, -2], [113, -5], [118, -6]] },
+      { id: 'wallacea', draw: [0.35, 0.6],
+        coords: [[118, -6], [122, -8.5], [126, -9.5], [130, -11], [132.9, -12.5]] },
+      { id: 'ny-guinea', draw: [0.45, 0.65],
+        coords: [[122, -8.5], [128, -4], [134, -3], [141, -5.5]] }
+    ],
+    points: [
+      { name: 'Wallacea (alltid hav)', at: [122, -4], show: 0.3, hide: 0.7 },
+      { name: 'Madjedbebe (~65 000 år?)', at: [132.9, -12.5], show: 0.55 },
+      { name: 'Ny-Guinea', at: [141, -5.5], show: 0.62 }
+    ]
+  },
   'nordeurasia': {
     center: [100, 65],
     zoom: 1.3,
@@ -70,6 +87,23 @@ window.MIGRATION_STEPS = {
       { name: 'Sibir', at: [160, 66], show: 0 },
       { name: 'Alaska', at: [-152, 66], show: 0 },
       { name: 'Beringia', at: [-169, 64], show: 0.6 }
+    ]
+  },
+  'amerika': {
+    center: [-95, 8],
+    zoom: 0.95,
+    routes: [
+      { id: 'beringia-alaska', draw: [0.05, 0.25],
+        coords: [[170, 65], [-170, 65.5], [-155, 63]] },
+      { id: 'sorover', draw: [0.25, 0.55],
+        coords: [[-155, 63], [-140, 59], [-130, 53], [-124, 45], [-118, 36], [-106.3, 32.8]] },
+      { id: 'sor-amerika', draw: [0.55, 0.85],
+        coords: [[-106.3, 32.8], [-98, 20], [-86, 12], [-79, 2], [-78, -12], [-72, -25], [-73.1, -41.5]] }
+    ],
+    points: [
+      { name: 'Beringia', at: [-170, 65.5], show: 0.05, hide: 0.4 },
+      { name: 'White Sands (~22 000 år)', at: [-106.3, 32.8], show: 0.45 },
+      { name: 'Monte Verde (~14 500 år)', at: [-73.1, -41.5], show: 0.8 }
     ]
   },
   'istiden': {
