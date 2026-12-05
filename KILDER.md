@@ -7,9 +7,21 @@ Hver påstand på siden er sjekket mot kilden. «Lest» sier hvor grundig:
 - **Omtale** – tallet står ikke i sammendraget; bekreftet via forfatternes egen institusjon
 - **Oppslagsverk** – Wikipedia, brukt kun for allment akseptert faktagrunnlag
 
-Sist gjennomgått: 2026-11-21.
+Sist gjennomgått: 2026-12-05.
 
-## 1. Ut av Afrika
+## Før oss
+| Påstand | Kilde | Lest |
+|---|---|---|
+| *Sahelanthropus*, Tsjad, 6–7 mill. år | Brunet et al. 2002, *Nature* | Sammendrag |
+| «Lucy», Etiopia, ~3,2 mill. år | Wikipedia: Lucy (Australopithecus) | Oppslagsverk |
+| Steinredskaper i Shangchen, Kina, ~2,1 mill. år | Zhu et al. 2018, *Nature* | Sammendrag |
+| Dmanisi, Georgia, 1,85–1,78 mill. år | Ferring et al. 2011, *PNAS* | Sammendrag |
+| Sima de los Huesos ~430 000 år, eldste kjerne-DNA, neandertal-siden | Meyer et al. 2016, *Nature* | Sammendrag |
+| Apidima, Hellas, *H. sapiens* >210 000 år | Harvati et al. 2019, *Nature* | Sammendrag |
+| Misliya, Israel, 177 000–194 000 år | Hershkovitz et al. 2018, *Science* | Sammendrag |
+| Pangea begynte å bryte opp for 225–200 mill. år siden | USGS: This Dynamic Earth | Offentlig etat |
+
+## Ut av Afrika
 | Påstand | Kilde | Lest |
 |---|---|---|
 | Eldste *H. sapiens*-fossiler, Jebel Irhoud, ~300 000 år | Hublin et al. 2017, *Nature* | Sammendrag |
@@ -19,7 +31,7 @@ Sist gjennomgått: 2026-11-21.
 | 1,8–2,6 % neandertaler-DNA utenfor Afrika | Prüfer et al. 2017, *Science* + Max Planck-omtale | Omtale |
 | Neandertalerne forsvant ~41 000–39 000 år siden | Higham et al. 2014, *Nature* | Sammendrag |
 
-## 2. De gamle nordeurasierne
+## De gamle nordeurasierne
 | Påstand | Kilde | Lest |
 |---|---|---|
 | Genomer fra Nordøst-Sibir 31 000 år; «Ancient North Siberians», fjernt beslektet med tidlige vest-eurasiske jegere | Sikora et al. 2019, *Nature* | Sammendrag |
@@ -27,7 +39,17 @@ Sist gjennomgått: 2026-11-21.
 | «Ancient north Eurasians» én av tre hovedkilder til dagens europeere | Lazaridis et al. 2014, *Nature* | Sammendrag |
 | Paleosibirsk arv på begge sider av Beringstredet | Zeng et al. 2025, *Nature* | Fulltekst |
 
-## 3. Etter istiden
+## Istidens landbroer
+| Påstand | Kilde | Lest |
+|---|---|---|
+| Havet ~134 m lavere for 29 000–21 000 år siden | Lambeck et al. 2014, *PNAS* | Sammendrag |
+| Beringia-landbroen opptil 1000 km bred | Wikipedia: Beringia | Oppslagsverk |
+| Doggerland forbandt Storbritannia med kontinentet; Sahul = Australia, Tasmania, Ny-Guinea | Wikipedia: Doggerland, Sahul | Oppslagsverk |
+| Tørrlagt havbunn på kartet | ETOPO1 via AWS Terrain Tiles (z4, resamplet til 0,25°) | Data – grov oppløsning |
+
+**Merk:** kartet senker havet jevnt til −134 m og viser hvor havbunnen da ville ligget tørr med *dagens* havbunn. Det tar ikke hensyn til at isbreer dekket deler av landet, eller til at landmassene har hevet/senket seg siden.
+
+## Etter istiden
 | Påstand | Kilde | Lest |
 |---|---|---|
 | Skandinavia sist befolket i Europa; to ruter (sør og nordøst langs kysten); genetisk blanding | Günther et al. 2018, *PLOS Biology* | Sammendrag |
@@ -35,7 +57,7 @@ Sist gjennomgått: 2026-11-21.
 | Østlig bladteknikk i Øst-Finnmark (Løkvika) 9659–8826 f.Kr., fra den østeuropeiske sletta | Manninen et al. 2021 | Fulltekst |
 | Østlig teknikk tar brått over i Sør-Norge ~8300 f.Kr. | Manninen et al. 2021 | Fulltekst |
 
-## 4. Fra Lena til Karelen
+## Fra Lena til Karelen
 | Påstand | Kilde | Lest |
 |---|---|---|
 | Yakutia_LNBA sprer seg vestover fra Lena ~4000 år siden → Altaj–Sajan → Seima-Turbino | Zeng et al. 2025, *Nature* | Fulltekst |
@@ -43,13 +65,13 @@ Sist gjennomgått: 2026-11-21.
 | Urhjemmet omdiskutert (Altaj–Sajan, Ob–Jenisej, Volga–Kama, Østersjøen) | Zeng et al. 2025 | Fulltekst |
 | Rask uralsk spredning vestover ~4200–3900 år siden langs Seima-Turbino; Midt-Volga utgangspunkt for samisk/finsk | Grünthal et al. 2022, *Diachronica* | Fulltekst (akseptert manus) |
 
-## 5. Sápmi-sporet
+## Sápmi-sporet
 | Påstand | Kilde | Lest |
 |---|---|---|
 | Sibirsk innslag i Nord-Europa minst 3500 år siden, særlig hos uralsktalende | Lamnidis et al. 2018, *Nat. Commun.* | Sammendrag |
 | Samiske språk spredte seg til Lappland siste årh. f.Kr.–~500 e.Kr., erstattet utdødde språk | Aikio 2012 | Fulltekst |
 
-## 6. Inuitt-sporet
+## Inuitt-sporet
 | Påstand | Kilde | Lest |
 |---|---|---|
 | Paleo-inuitter bosatte Arktis ~5000 år siden | Flegontov et al. 2019, *Nature* | Sammendrag |
@@ -58,7 +80,7 @@ Sist gjennomgått: 2026-11-21.
 | Thule utviklet i kyst-Alaska, nådde Grønland på 1200-tallet; stammer fra Birnirk (Alaska/Tsjukotka) | Wikipedia: Thule people, Birnirk culture | Oppslagsverk |
 | Lena-befolkningen deler arv med folk ved Beringstredet | Zeng et al. 2025 | Fulltekst |
 
-## 7. Møtet på Grønland
+## Møtet på Grønland
 | Påstand | Kilde | Lest |
 |---|---|---|
 | Saqqaq ca. 2500–800 f.Kr. | Wikipedia: Saqqaq culture | Oppslagsverk |
@@ -76,4 +98,5 @@ Sist gjennomgått: 2026-11-21.
 - 2 %-tallet hadde Prüfer-artikkelen som kilde, men står ikke i sammendraget – Max Planck-omtalen lagt til.
 - Wikipedia-lenken om Birnirk pekte på en side som ikke nevner Birnirk – byttet.
 - README sa «Birnirk-kulturen i Sibir» – den lå på begge sider av Beringstredet.
+- Splittdatoen 550 000–765 000 år (neandertalere/moderne mennesker) ble nevnt i chat, men står ikke i sammendragene – ikke brukt.
 - Paleo-inuitt-dateringen var ~4000 f.Kr. (Wikipedia) – endret til ~5000 år siden (Flegontov 2019).

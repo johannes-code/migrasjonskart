@@ -3,8 +3,14 @@
   const STEPS = window.MIGRATION_STEPS;
   const mapEl = document.getElementById('map');
   const label = document.getElementById('map-label');
+  const seaLabel = document.getElementById('sea-level');
+  const legends = Array.from(document.querySelectorAll('.legend'));
   const svg = document.getElementById('globe');
   const steps = Array.from(document.querySelectorAll('.step'));
+  // Rekkefølgen i HTML bestemmer stegnummer; data-step er stegets id i MIGRATION_STEPS
+  const order = {};
+  steps.forEach((s, i) => { order[s.dataset.step] = i + 1; });
+  const firstStep = STEPS[steps[0].dataset.step];
   const desktop = window.matchMedia('(min-width: 900px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg';
@@ -14,7 +20,7 @@
   let width = 0, height = 0, baseScale = 1;
   let baseKey = ''; // når kamera/størrelse/land endres, tegnes bakgrunnen på nytt
   // Nåværende kamera (interpoleres mellom steg)
-  const view = { lon: STEPS[1].center[0], lat: STEPS[1].center[1], zoom: STEPS[1].zoom };
+  const view = { lon: firstStep.center[0], lat: firstStep.center[1], zoom: firstStep.zoom };
 
   const projection = d3.geoOrthographic().clipAngle(90).precision(0.5);
   const path = d3.geoPath(projection);
@@ -23,10 +29,11 @@
   // SVG-lag
   const gSphere = el('path', { class: 'sphere' });
   const gGrat = el('path', { class: 'graticule' });
+  const gShelf = el('path', { class: 'shelf' });
   const gLand = el('path', { class: 'land' });
   const gRoutes = el('g', { class: 'routes' });
   const gPoints = el('g', { class: 'points' });
-  svg.append(gSphere, gGrat, gLand, gRoutes, gPoints);
+  svg.append(gSphere, gGrat, gShelf, gLand, gRoutes, gPoints);
 
   function el(name, attrs) {
     const node = document.createElementNS(NS, name);
@@ -37,11 +44,13 @@
   // Lag DOM-noder for alle ruter og punkter én gang
   const routeNodes = [];
   const pointNodes = [];
-  Object.entries(STEPS).forEach(([step, data]) => {
+  Object.entries(STEPS).forEach(([id, data]) => {
+    const step = order[id];
+    if (!step) return; // steg som ikke finnes i HTML
     data.routes.forEach((r) => {
       const node = el('path', { class: 'route' + (r.kind ? ' route--' + r.kind : '') });
       gRoutes.append(node);
-      routeNodes.push({ step: +step, route: r, node,
+      routeNodes.push({ step, route: r, node,
         geo: { type: 'LineString', coordinates: r.coords } });
     });
     data.points.forEach((p) => {
@@ -51,7 +60,7 @@
       t.textContent = p.name;
       g.append(c, t);
       gPoints.append(g);
-      pointNodes.push({ step: +step, point: p, node: g });
+      pointNodes.push({ step, point: p, node: g });
     });
   });
 
@@ -70,6 +79,64 @@
     return Math.max(0, Math.min(1, (line - r.top) / r.height));
   }
 
+  // --- Havnivå: tørrlagt havbunn beregnes fra et grovt dybderutenett (ETOPO1, 0,25°) ---
+  const SEA_STEP = 10; // meter per trinn – kontur beregnes bare for hele trinn
+  let depth = null; // { values, cols, rows, step, latMax }
+  const shelfCache = new Map();
+
+  function seaLevelFor(stepEl, progress) {
+    const cfg = stepEl && STEPS[stepEl.dataset.step].seaLevel;
+    if (!cfg) {
+      seaLabel.hidden = true;
+      return 0;
+    }
+    const t = Math.max(0, Math.min(1, (progress - cfg.from) / (cfg.to - cfg.from)));
+    const raw = cfg.max * t;
+    const level = raw >= cfg.max ? cfg.max : Math.floor(raw / SEA_STEP) * SEA_STEP;
+    seaLabel.hidden = false;
+    seaLabel.textContent = 'Havnivå: ' + (level ? '−' + level : '0') + ' m';
+    if (!depth) loadDepth();
+    return level;
+  }
+
+  function loadDepth() {
+    if (loadDepth.started) return;
+    loadDepth.started = true;
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = img.width;
+      c.height = img.height;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      const px = ctx.getImageData(0, 0, c.width, c.height).data;
+      // Gråtone: 0 = land, n = n meter dypt, 255 = dypere enn 254 m
+      const values = new Float32Array(c.width * c.height);
+      for (let i = 0; i < values.length; i++) values[i] = -px[i * 4];
+      depth = { values, cols: c.width, rows: c.height, step: 360 / c.width, latMax: 84 };
+      baseKey = '';
+      render();
+    };
+    img.src = 'data/depth-025.png';
+  }
+
+  function shelfAt(level) {
+    if (!depth) return null;
+    if (shelfCache.has(level)) return shelfCache.get(level);
+    // Alt som er grunnere enn senkingen blir land: verdi (= −dybde) ≥ −level
+    const [contour] = d3.contours().size([depth.cols, depth.rows]).thresholds([-level])(depth.values);
+    const toLonLat = ([x, y]) => [-180 + x * depth.step, depth.latMax - y * depth.step];
+    const polygons = contour.coordinates.map((poly) => {
+      const rings = poly.map((ring) => ring.map(toLonLat));
+      // d3-geo tolker ringretning sfærisk: en polygon som dekker mer enn halve kloden er snudd
+      if (d3.geoArea({ type: 'Polygon', coordinates: rings }) > 2 * Math.PI) rings.forEach((r) => r.reverse());
+      return rings;
+    });
+    const shape = { type: 'MultiPolygon', coordinates: polygons };
+    shelfCache.set(level, shape);
+    return shape;
+  }
+
   function render() {
     if (!width) return;
     projection
@@ -77,18 +144,21 @@
       .scale(baseScale * view.zoom)
       .rotate([-view.lon, -view.lat]);
 
-    // Land er tungt å tegne – bare når kameraet faktisk har flyttet seg
-    const key = [width, height, view.lon, view.lat, view.zoom, land && land.res].join();
+    const center = [view.lon, view.lat];
+    const current = activeStep ? order[activeStep.dataset.step] : 0;
+    const progress = activeStep ? (reducedMotion ? 1 : progressOf(activeStep)) : 0;
+    const level = seaLevelFor(activeStep, progress);
+
+    // Land er tungt å tegne – bare når kameraet eller havnivået faktisk har endret seg
+    const key = [width, height, view.lon, view.lat, view.zoom, land && land.res, level].join();
     if (key !== baseKey) {
       baseKey = key;
       gSphere.setAttribute('d', path({ type: 'Sphere' }));
       gGrat.setAttribute('d', path(graticule));
       if (land) gLand.setAttribute('d', path(land));
+      const shelf = level > 0 ? shelfAt(level) : null;
+      gShelf.setAttribute('d', shelf ? path(shelf) : '');
     }
-
-    const center = [view.lon, view.lat];
-    const current = activeStep ? +activeStep.dataset.step : 0;
-    const progress = activeStep ? (reducedMotion ? 1 : progressOf(activeStep)) : 0;
 
     routeNodes.forEach(({ step, route, node, geo }) => {
       const d = path(geo);
@@ -147,7 +217,8 @@
     activeStep = step;
     steps.forEach((s) => s.classList.toggle('is-active', s === step));
     mapEl.dataset.active = step.dataset.step;
-    label.textContent = step.dataset.label;
+    label.textContent = 'Steg ' + order[step.dataset.step] + ': ' + step.dataset.title;
+    legends.forEach((l) => { l.hidden = l.dataset.for !== step.dataset.step; });
     flyTo(STEPS[step.dataset.step]);
   }
 

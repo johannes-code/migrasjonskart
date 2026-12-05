@@ -26,16 +26,19 @@ Oppstod fra en diskusjon om hvorvidt samene stammer fra inuittene (de gjør ikke
 - **Forholdet mellom dem:** ikke direkte beslektet – to separate sibirske opphav på ulike tidspunkt. Det finnes en omstridt, uanerkjent lingvistisk hypotese (Bergsland 1959 / Fortescue 1998, "Uralo-sibirsk") om en svært dyp felles opprinnelse, men dette er ikke bevist. Kilde: https://en.wikipedia.org/wiki/Eskimo%E2%80%93Uralic_languages
 - Eldre "mongolsk rase"-klassifisering som lumpet samer og inuitter sammen er tilbakevist av moderne genetikk. Kilde: https://www.discovermagazine.com/saami-i-am-not-39886
 
-## Plan for minimal første skive (MVP)
+## Steg
 
-Sju steg i en scrollbar tidslinje, hvert med kildehenvisning:
-1. Ut av Afrika (tidligste mennesker/neandertalere → spredning)
-2. De gamle nordeurasierne (Yana, Mal'ta)
-3. Etter istiden – Norge befolkes fra sør og øst
-4. Fra Lena til Karelen (forhistorien til det sibirske innslaget)
-5. Sápmi-sporet (sibirsk innslag ~3500 år siden, samiske språk)
-6. Inuitt-sporet (paleo-inuitter → thule-kultur → dagens inuitter)
-7. Møtet på Grønland (norrøne fra øst, thule fra vest)
+1. Før oss (eldre menneskearter, Pangea-myten)
+2. Ut av Afrika
+3. De gamle nordeurasierne (Yana, Mal'ta)
+4. Istidens landbroer (havnivå senkes gradvis, Beringia)
+5. Etter istiden – Norge befolkes fra sør og øst
+6. Fra Lena til Karelen
+7. Sápmi-sporet
+8. Inuitt-sporet
+9. Møtet på Grønland
+
+Rekkefølgen bestemmes av `<section class="step" data-step="id">` i `index.html`; kartdata ligger under samme id i `data/routes.js`. Nye steg trenger ingen omnummerering.
 
 Se GitHub-issues for nedbrutte oppgaver, og [KILDER.md](KILDER.md) for hvilken kilde som dekker hver påstand og hvor grundig den er lest.
 
@@ -48,6 +51,7 @@ Statisk nettside (HTML/CSS/vanilla JS), mobilførst, hostet på GitHub Pages fra
 - `script.js` – IntersectionObserver markerer aktivt steg; globusen roterer dit, og rutene tegnes i takt med scrollingen
 - `data/routes.js` – kamera, ruter (skjematiske koordinater) og punkter per steg
 - `data/land-*.json` – Natural Earth via [world-atlas](https://github.com/topojson/world-atlas) (110m lastes først, 50m etterpå)
-- `vendor/` – d3-array, d3-geo, topojson-client (ISC-lisens), lagt lokalt – ingen CDN eller API-nøkler
+- `data/depth-025.png` – havdybde 0–254 m som gråtone (0,25°), fra ETOPO1 via [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/); brukes til landbro-animasjonen
+- `vendor/` – d3-array, d3-geo, d3-contour, topojson-client (ISC-lisens), lagt lokalt – ingen CDN eller API-nøkler
 
 Kjør lokalt: `python3 -m http.server` i repo-mappa og åpne http://localhost:8000

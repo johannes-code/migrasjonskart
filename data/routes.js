@@ -2,8 +2,30 @@
 // Rutene er SKJEMATISKE – de viser retning og omtrentlig område, ikke eksakte stier.
 // Hver rute har [fra, til] = andel av stegets scroll der den tegnes.
 // Punkter vises fra `show` (og skjules igjen ved `hide`, om satt).
+// Rekkefølgen på stegene bestemmes av rekkefølgen i index.html, ikke her.
 window.MIGRATION_STEPS = {
-  1: {
+  'for-oss': {
+    center: [42, 30],
+    zoom: 1.05,
+    routes: [
+      { id: 'erectus', draw: [0.25, 0.5], kind: 'archaic',
+        coords: [[40.5, 11.1], [36, 22], [35, 31], [44.3, 41.3], [60, 40], [80, 38], [95, 36], [109.3, 34.2]] },
+      { id: 'neandertal', draw: [0.5, 0.65], kind: 'archaic',
+        coords: [[35, 31], [28, 37], [15, 42], [5, 43.5], [-3.5, 42.35]] },
+      { id: 'tidlig-sapiens', draw: [0.68, 0.82],
+        coords: [[36, 22], [35, 31], [30, 35], [22.4, 36.6]] }
+    ],
+    points: [
+      { name: 'Sahelanthropus (6–7 mill. år)', at: [17.5, 16.2], show: 0, hide: 0.3 },
+      { name: 'Lucy (~3,2 mill. år)', at: [40.5, 11.1], show: 0.1, hide: 0.3 },
+      { name: 'Dmanisi (~1,8 mill. år)', at: [44.3, 41.3], show: 0.38, hide: 0.68 },
+      { name: 'Shangchen (~2,1 mill. år)', at: [109.3, 34.2], show: 0.45, hide: 0.6 },
+      { name: 'Sima de los Huesos (~430 000 år)', at: [-3.5, 42.35], show: 0.6 },
+      { name: 'Apidima (>210 000 år)', at: [22.4, 36.6], show: 0.78 },
+      { name: 'Misliya (~180 000 år)', at: [35, 32.7], show: 0.78 }
+    ]
+  },
+  'afrika': {
     center: [48, 25], // [lon, lat] globusen roteres til
     zoom: 1.1,
     routes: [
@@ -23,7 +45,7 @@ window.MIGRATION_STEPS = {
       { name: "Ust'-Ishim (~45 000 år)", at: [71.2, 57.7], show: 0.82 }
     ]
   },
-  2: {
+  'nordeurasia': {
     center: [100, 65],
     zoom: 1.3,
     routes: [
@@ -39,7 +61,18 @@ window.MIGRATION_STEPS = {
       { name: 'Mot Europa', at: [25, 55], show: 0.75 }
     ]
   },
-  3: {
+  'landbroer': {
+    center: [-170, 62],
+    zoom: 2.4,
+    seaLevel: { from: 0.1, to: 0.65, max: 134 }, // havet senkes gradvis i takt med scroll
+    routes: [],
+    points: [
+      { name: 'Sibir', at: [160, 66], show: 0 },
+      { name: 'Alaska', at: [-152, 66], show: 0 },
+      { name: 'Beringia', at: [-169, 64], show: 0.6 }
+    ]
+  },
+  'istiden': {
     center: [20, 64],
     zoom: 3.4,
     routes: [
@@ -54,7 +87,7 @@ window.MIGRATION_STEPS = {
       { name: 'Sør-Norge (~10 300 år)', at: [9, 59.3], show: 0.75 }
     ]
   },
-  4: {
+  'lena': {
     center: [72, 56],
     zoom: 1.9,
     routes: [
@@ -75,7 +108,7 @@ window.MIGRATION_STEPS = {
       { name: 'Karelen (~3500 år)', at: [34, 62.5], show: 0.78 }
     ]
   },
-  5: {
+  'sapmi': {
     center: [30, 64],
     zoom: 3.6,
     routes: [
@@ -91,7 +124,7 @@ window.MIGRATION_STEPS = {
       { name: 'Midt-Skandinavia (~500 e.Kr.)', at: [14, 64], show: 0.8 }
     ]
   },
-  6: {
+  'inuit': {
     center: [-112, 76],
     zoom: 2.6,
     routes: [
@@ -108,7 +141,7 @@ window.MIGRATION_STEPS = {
       { name: 'Grønland (1200-tallet)', at: [-69, 77], show: 0.72 }
     ]
   },
-  7: {
+  'gronland': {
     center: [-38, 66],
     zoom: 2.3,
     routes: [

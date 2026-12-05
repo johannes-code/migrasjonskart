@@ -18,30 +18,63 @@
     <!-- Kartet ligger fast øverst mens tekstkortene scroller forbi -->
     <div class="map" id="map" aria-hidden="true">
       <svg id="globe"></svg>
-      <span class="map-label" id="map-label">Ut av Afrika</span>
+      <span class="map-label" id="map-label">Før oss</span>
+      <span class="sea-level" id="sea-level" hidden></span>
       <span class="map-note">Rutene er skjematiske</span>
-      <ul class="legend" data-for="2">
+      <ul class="legend" data-for="for-oss" hidden>
+        <li><i class="sw sw--archaic"></i>Eldre menneskearter</li>
+        <li><i class="sw sw--people"></i><span>Tidlig <i>Homo sapiens</i></span></li>
+      </ul>
+      <ul class="legend" data-for="landbroer" hidden>
+        <li><i class="sw sw--shelf"></i>Tørrlagt havbunn</li>
+      </ul>
+      <ul class="legend" data-for="nordeurasia" hidden>
         <li><i class="sw sw--ane"></i>Nordeurasisk arv</li>
       </ul>
-      <ul class="legend" data-for="3">
+      <ul class="legend" data-for="istiden" hidden>
         <li><i class="sw sw--people"></i>Fra sør</li>
         <li><i class="sw sw--east"></i>Fra øst</li>
       </ul>
-      <ul class="legend" data-for="6">
+      <ul class="legend" data-for="inuit" hidden>
         <li><i class="sw sw--paleo"></i>Paleo-inuitter</li>
         <li><i class="sw sw--people"></i>Thule (dagens inuitter)</li>
       </ul>
-      <ul class="legend" data-for="7">
+      <ul class="legend" data-for="gronland" hidden>
         <li><i class="sw sw--norse"></i>Norrøne (fra øst)</li>
         <li><i class="sw sw--people"></i>Thule (fra vest)</li>
       </ul>
-      <ul class="legend" data-for="5">
+      <ul class="legend" data-for="sapmi" hidden>
         <li><i class="sw sw--gene"></i>Sibirsk innslag</li>
         <li><i class="sw sw--language"></i>Samiske språk</li>
       </ul>
     </div>
 
-    <section class="step" data-step="1" data-label="Steg 1: Ut av Afrika">
+    <section class="step" data-step="for-oss" data-title="Før oss">
+      <div class="card">
+        <p class="era">ca. 7 millioner – 180 000 år siden</p>
+        <h2>Før oss</h2>
+        <p>Hele den tidlige menneskehistorien skjedde i Afrika. Den eldste mulige menneskeslektningen, <i>Sahelanthropus</i> fra Tsjad, er 6–7 millioner år gammel. «Lucy» (<i>Australopithecus</i>) levde i Etiopia for rundt 3,2 millioner år siden.</p>
+        <p>De første som forlot Afrika var tidlige <i>Homo</i>-arter, for over 2 millioner år siden. Steinredskaper i Shangchen i Kina er rundt 2,1 millioner år gamle, og i Dmanisi i Georgia bodde de for 1,85–1,78 millioner år siden.</p>
+        <p>Senere skilte forfedrene til neandertalerne og denisovanerne lag med våre. Det eldste menneske-DNA-et vi har, fra Sima de los Huesos i Spania (~430 000 år), er fra neandertalernes side av treet.</p>
+        <p>Også vår egen art gjorde tidlige forsøk: funn fra Apidima i Hellas (over 210 000 år) og Misliya i Israel (177 000–194 000 år) viser <i>Homo sapiens</i> utenfor Afrika lenge før den store utvandringen.</p>
+        <p><strong>Var kontinentene sammenhengende?</strong> Nei – de lå omtrent der de ligger i dag. Superkontinentet Pangea begynte å sprekke opp for 225–200 millioner år siden, rundt 200 millioner år før de første menneskeslektningene. Men det fantes landbroer – mer om det litt lenger ned.</p>
+        <details class="sources">
+          <summary>Kilder</summary>
+          <ul>
+            <li><a href="https://doi.org/10.1038/nature00879">Brunet et al. 2002, <i>Nature</i> – Sahelanthropus, 6–7 mill. år</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Lucy_(Australopithecus)">Wikipedia: Lucy</a> – ~3,2 mill. år</li>
+            <li><a href="https://doi.org/10.1038/s41586-018-0299-4">Zhu et al. 2018, <i>Nature</i> – Shangchen, ~2,1 mill. år</a></li>
+            <li><a href="https://doi.org/10.1073/pnas.1106638108">Ferring et al. 2011, <i>PNAS</i> – Dmanisi, 1,85–1,78 mill. år</a></li>
+            <li><a href="https://doi.org/10.1038/nature17405">Meyer et al. 2016, <i>Nature</i> – Sima de los Huesos, ~430 000 år</a></li>
+            <li><a href="https://doi.org/10.1038/s41586-019-1376-z">Harvati et al. 2019, <i>Nature</i> – Apidima, >210 000 år</a></li>
+            <li><a href="https://doi.org/10.1126/science.aap8369">Hershkovitz et al. 2018, <i>Science</i> – Misliya, 177 000–194 000 år</a></li>
+            <li><a href="https://pubs.usgs.gov/gip/dynamic/historical.html">USGS: This Dynamic Earth</a> – Pangea brøt opp for 225–200 mill. år siden</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="step" data-step="afrika" data-title="Ut av Afrika">
       <div class="card">
         <p class="era">ca. 300 000 – 40 000 år siden</p>
         <h2>Ut av Afrika</h2>
@@ -63,7 +96,7 @@
       </div>
     </section>
 
-    <section class="step" data-step="2" data-label="Steg 2: Nordeurasierne">
+    <section class="step" data-step="nordeurasia" data-title="Nordeurasierne">
       <div class="card">
         <p class="era">ca. 31 000 – 24 000 år siden</p>
         <h2>De gamle nordeurasierne</h2>
@@ -84,7 +117,27 @@
       </div>
     </section>
 
-    <section class="step" data-step="3" data-label="Steg 3: Etter istiden">
+    <section class="step" data-step="landbroer" data-title="Istidens landbroer">
+      <div class="card">
+        <p class="era">ca. 29 000 – 21 000 år siden</p>
+        <h2>Istidens landbroer</h2>
+        <p>Under siste istid var enorme mengder vann bundet i isbreer. For 29 000–21 000 år siden sto havet opptil rundt 134 meter lavere enn i dag.</p>
+        <p>Der havet var grunt, ble havbunnen tørt land. Mellom Sibir og Alaska åpnet Beringia seg – en landbro som på det meste var opptil 1000 km bred.</p>
+        <p>Det samme skjedde andre steder: Storbritannia hang sammen med resten av Europa gjennom Doggerland, og Australia, Tasmania og Ny-Guinea var ett kontinent, Sahul.</p>
+        <p>Det var slike landbroer folk gikk over – ikke et sammenhengende superkontinent.</p>
+        <details class="sources">
+          <summary>Kilder</summary>
+          <ul>
+            <li><a href="https://doi.org/10.1073/pnas.1411762111">Lambeck et al. 2014, <i>PNAS</i> – havet ~134 m lavere for 29 000–21 000 år siden</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Beringia">Wikipedia: Beringia</a> – landbro opptil 1000 km bred</li>
+            <li><a href="https://en.wikipedia.org/wiki/Doggerland">Wikipedia: Doggerland</a> og <a href="https://en.wikipedia.org/wiki/Sahul">Sahul</a></li>
+            <li>Havdybde på kartet: ETOPO1 via <a href="https://registry.opendata.aws/terrain-tiles/">AWS Terrain Tiles</a> (grov oppløsning, ~25 km)</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="step" data-step="istiden" data-title="Etter istiden">
       <div class="card">
         <p class="era">ca. 13 000 – 10 000 år siden</p>
         <h2>Etter istiden: Norge befolkes fra to kanter</h2>
@@ -102,7 +155,7 @@
       </div>
     </section>
 
-    <section class="step" data-step="4" data-label="Steg 4: Fra Lena til Karelen">
+    <section class="step" data-step="lena" data-title="Fra Lena til Karelen">
       <div class="card">
         <p class="era">ca. 4000 – 3500 år siden</p>
         <h2>Fra Lena til Karelen</h2>
@@ -120,7 +173,7 @@
       </div>
     </section>
 
-    <section class="step" data-step="5" data-label="Steg 5: Sápmi-sporet">
+    <section class="step" data-step="sapmi" data-title="Sápmi-sporet">
       <div class="card">
         <p class="era">ca. 3500 år siden – 500 e.Kr.</p>
         <h2>Sápmi-sporet</h2>
@@ -137,7 +190,7 @@
       </div>
     </section>
 
-    <section class="step" data-step="6" data-label="Steg 6: Inuitt-sporet">
+    <section class="step" data-step="inuit" data-title="Inuitt-sporet">
       <div class="card">
         <p class="era">ca. 5000 år siden – i dag</p>
         <h2>Inuitt-sporet</h2>
@@ -157,7 +210,7 @@
         </details>
       </div>
     </section>
-    <section class="step" data-step="7" data-label="Steg 7: Møtet på Grønland">
+    <section class="step" data-step="gronland" data-title="Møtet på Grønland">
       <div class="card">
         <p class="era">ca. 985 – 1408 e.Kr.</p>
         <h2>Møtet på Grønland</h2>
@@ -186,6 +239,7 @@
 
   <script src="vendor/d3-array.min.js"></script>
   <script src="vendor/d3-geo.min.js"></script>
+  <script src="vendor/d3-contour.min.js"></script>
   <script src="vendor/topojson-client.min.js"></script>
   <script src="data/routes.js"></script>
   <script src="script.js"></script>
