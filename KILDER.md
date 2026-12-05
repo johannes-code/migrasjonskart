@@ -42,6 +42,7 @@ Sist gjennomgått: 2026-12-05.
 ## Istidens landbroer
 | Påstand | Kilde | Lest |
 |---|---|---|
+| Siste istid ca. 115 000–11 700 år siden | Wikipedia: Last Glacial Period | Oppslagsverk |
 | Havet ~134 m lavere for 29 000–21 000 år siden | Lambeck et al. 2014, *PNAS* | Sammendrag |
 | Beringia-landbroen opptil 1000 km bred | Wikipedia: Beringia | Oppslagsverk |
 | Doggerland forbandt Storbritannia med kontinentet; Sahul = Australia, Tasmania, Ny-Guinea | Wikipedia: Doggerland, Sahul | Oppslagsverk |
